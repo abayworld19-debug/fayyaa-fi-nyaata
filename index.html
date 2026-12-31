@@ -1,1 +1,127 @@
-index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b45">
+<title>Fayyaa Fi Nyaata by Abayworld</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f7f3;color:#24352b}
+header{background:#176b45;color:white;padding:25px 16px;text-align:center}
+header h1{margin:5px;font-size:25px}
+nav{display:flex;justify-content:center;gap:8px;padding:12px;background:white;flex-wrap:wrap}
+button,select{padding:11px;border:0;border-radius:8px;background:#176b45;color:white;cursor:pointer}
+main{max-width:750px;margin:auto;padding:15px}
+.card{background:white;margin:14px 0;padding:18px;border-radius:13px;box-shadow:0 2px 8px #0001}
+h2{color:#176b45}
+.food{background:#e9f5ed;padding:12px;margin:8px 0;border-radius:8px}
+footer{text-align:center;padding:20px;background:#176b45;color:white}
+a{color:#176b45}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌿 Fayyaa Fi Nyaata</h1>
+<p>by Abayworld</p>
+<p>Healthy Food • Healthy Life</p>
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="om">Afaan Oromo</option>
+<option value="am">አማርኛ</option>
+</select>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('food')">Food</button>
+<button onclick="show('health')">Health</button>
+<button onclick="show('about')">About</button>
+</nav>
+
+<main>
+<section id="home" class="card">
+<h2 id="welcome">Welcome to Fayyaa Fi Nyaata!</h2>
+<p id="intro">Learn about healthy eating, nutrition and disease prevention.</p>
+<h3>Our mission</h3>
+<p>To promote healthy living through nutrition education and practical health information.</p>
+</section>
+
+<section id="food" class="card" style="display:none">
+<h2>🥗 Ethiopian Healthy Foods</h2>
+<div class="food">
+<h3>Teff and Injera</h3>
+<p>Teff is a nutritious whole grain. Enjoy injera in a suitable portion with vegetables and protein-rich foods.</p>
+</div>
+<div class="food">
+<h3>Vegetables (Kuduraa)</h3>
+<p>Eat cabbage, carrots, spinach, tomatoes and other seasonal vegetables.</p>
+</div>
+<div class="food">
+<h3>Fruits (Muduraa)</h3>
+<p>Enjoy oranges, bananas, papaya, avocado and other fresh fruits.</p>
+</div>
+<div class="food">
+<h3>Protein foods</h3>
+<p>Beans, lentils, peas, eggs, fish and lean meat help support body growth and repair.</p>
+</div>
+</section>
+
+<section id="health" class="card" style="display:none">
+<h2>🩺 Health Education</h2>
+<h3>Diabetes</h3>
+<p>Diabetes is a condition in which blood glucose is too high. Healthy eating, physical activity and appropriate medical care are important.</p>
+<h3>Blood pressure</h3>
+<p>Limit excess salt, eat vegetables and stay physically active.</p>
+<h3>Hydration</h3>
+<p>Drink safe and clean water regularly.</p>
+<h3>Healthy lifestyle</h3>
+<p>Exercise regularly, sleep adequately and avoid tobacco.</p>
+<p><b>Important:</b> This application provides general education, not diagnosis or individual medical treatment.</p>
+</section>
+
+<section id="about" class="card" style="display:none">
+<h2>About Abayworld</h2>
+<p>Created by Abayneh Tenkolu.</p>
+<p>Medical Laboratory Professional.</p>
+<p>Our goal is to make health and nutrition education accessible in Afaan Oromo, Amharic and English.</p>
+<h3>Follow our YouTube channel</h3>
+<a href="https://youtube.com/@abayyetlij" target="_blank">Subscribe to Abayworld on YouTube</a>
+</section>
+</main>
+
+<footer>
+<p>© 2027 Fayyaa Fi Nyaata by Abayworld</p>
+<p>Healthy Food, Healthy Life 🌿</p>
+</footer>
+
+<script>
+const translations={
+en:{
+welcome:"Welcome to Fayyaa Fi Nyaata!",
+intro:"Learn about healthy eating, nutrition and disease prevention."
+},
+om:{
+welcome:"Baga gara Fayyaa Fi Nyaata dhuftan!",
+intro:"Waa'ee nyaata fayya qabeessa, soorataa fi ittisa dhukkubaa baradhaa."
+},
+am:{
+welcome:"ወደ ጤና እና ምግብ በደህና መጡ!",
+intro:"ስለ ጤናማ አመጋገብ፣ ስለ ምግብ እና ስለ በሽታ መከላከል ይማሩ።"
+}
+};
+function changeLanguage(){
+let lang=document.getElementById("language").value;
+document.getElementById("welcome").textContent=translations[lang].welcome;
+document.getElementById("intro").textContent=translations[lang].intro;
+}
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.style.display="none");
+document.getElementById(id).style.display="block";
+}
+</script>
+</body>
+</html>
+

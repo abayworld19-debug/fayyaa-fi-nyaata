@@ -1,0 +1,253 @@
+# fayyaa-fi-nyaata
+Fayyaa Fi Nyaata by Abayworld - Afaan Oromo, Amharic and English health and nutrition Android app
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b45">
+<title>Fayyaa Fi Nyaata by Abayworld</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f8f5;color:#23352b}
+header{background:#176b45;color:white;padding:25px 18px;text-align:center}
+header h1{margin:5px 0;font-size:25px}
+header p{margin:6px}
+select{padding:10px;border-radius:8px;border:0;margin-top:12px}
+main{max-width:750px;margin:auto;padding:16px}
+.welcome{background:#e1f2e7;padding:18px;border-radius:14px;margin-bottom:18px}
+h2{color:#176b45}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;border-radius:13px;padding:17px 12px;text-align:center;
+box-shadow:0 2px 8px #0001;cursor:pointer;border:1px solid #e2eae4}
+.card span{font-size:30px}
+.card h3{font-size:16px}
+article{background:white;padding:18px;border-radius:13px;margin-top:16px;line-height:1.65}
+article h2{margin-top:0}
+.hidden{display:none}
+button{background:#176b45;color:white;border:0;border-radius:8px;padding:11px 16px;cursor:pointer}
+footer{text-align:center;padding:25px;color:#607267;font-size:13px}
+@media(max-width:380px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:35px">🌿</div>
+<h1>FAYYAA FI NYAATA</h1>
+<p>BY ABAYWORLD</p>
+<p id="tagline">Healthy food, healthy life!</p>
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="om">Afaan Oromo</option>
+<option value="am">አማርኛ</option>
+</select>
+</header>
+
+<main>
+<section class="welcome">
+<h2 id="welcomeTitle">Welcome to our health education app!</h2>
+<p id="welcomeText">Learn about nutrition, diabetes prevention and healthy Ethiopian foods.</p>
+</section>
+
+<h2 id="explore">Explore health topics</h2>
+<div class="cards">
+<div class="card" onclick="showSection('diabetes')">
+<span>🩺</span><h3 id="diabetesCard">Diabetes</h3>
+</div>
+<div class="card" onclick="showSection('teff')">
+<span>🫓</span><h3 id="teffCard">Teff and Injera</h3>
+</div>
+<div class="card" onclick="showSection('vegetables')">
+<span>🥦</span><h3 id="vegetableCard">Fruits and Vegetables</h3>
+</div>
+<div class="card" onclick="showSection('nutrition')">
+<span>🥗</span><h3 id="nutritionCard">Healthy Nutrition</h3>
+</div>
+</div>
+
+<article id="home">
+<h2 id="homeTitle">Your health matters</h2>
+<p id="homeText">Explore our educational topics above. Information is designed to support healthy choices using familiar Ethiopian foods.</p>
+</article>
+
+<article id="diabetes" class="hidden">
+<button onclick="goHome()">← <span id="back1">Back</span></button>
+<h2 id="dTitle">Understanding Diabetes</h2>
+<p id="dText">Diabetes mellitus is a condition in which blood glucose becomes too high because the body does not make enough insulin or cannot use insulin effectively.</p>
+<h3 id="dTypes">Main types</h3>
+<ul id="dList">
+<li>Type 1 diabetes</li>
+<li>Type 2 diabetes</li>
+<li>Gestational diabetes</li>
+</ul>
+<h3 id="dSigns">Common symptoms</h3>
+<p id="dSignsText">Excessive thirst, frequent urination, unexplained weight loss, tiredness and blurred vision.</p>
+<h3 id="dTest">Laboratory diagnosis</h3>
+<p id="dTestText">Tests include fasting plasma glucose, HbA1c and oral glucose tolerance test. Diagnosis should be made by a qualified healthcare professional.</p>
+<p><b id="warning">Important:</b> <span id="dWarning">This app provides education, not personal diagnosis or treatment. Seek medical care for testing and advice.</span></p>
+</article>
+
+<article id="teff" class="hidden">
+<button onclick="goHome()">← <span id="back2">Back</span></button>
+<h2 id="tTitle">Teff and Injera in Diabetes</h2>
+<p id="tText">Teff is a traditional Ethiopian grain. It provides carbohydrates, fibre and minerals. Teff injera can be included in a balanced diet for people with diabetes.</p>
+<h3 id="tTips">Healthy eating tips</h3>
+<ul id="tList">
+<li>Remember that injera contains carbohydrates and can raise blood glucose.</li>
+<li>Pay attention to portion size.</li>
+<li>Eat injera with vegetables and protein-rich foods such as shiro, beans, lentils, eggs or fish.</li>
+<li>Choose whole-grain teff where possible.</li>
+<li>Limit sugary drinks and excess added sugar.</li>
+</ul>
+<p id="tNote">There is no single injera portion suitable for everyone. Individual needs depend on blood glucose, activity, medicines and other health factors.</p>
+</article>
+
+<article id="vegetables" class="hidden">
+<button onclick="goHome()">← <span id="back3">Back</span></button>
+<h2 id="vTitle">Fruits and Vegetables</h2>
+<p id="vText">Vegetables provide fibre, vitamins and minerals. Include a variety of vegetables in daily meals.</p>
+<ul id="vList">
+<li>Gomen and other leafy greens</li>
+<li>Carrots and cabbage</li>
+<li>Tomatoes and cucumber</li>
+<li>Avocado</li>
+<li>Whole fruits in sensible portions</li>
+</ul>
+<p id="vNote">Whole fruits are generally preferable to fruit juice because they contain fibre.</p>
+</article>
+
+<article id="nutrition" class="hidden">
+<button onclick="goHome()">← <span id="back4">Back</span></button>
+<h2 id="nTitle">Balanced Ethiopian Meals</h2>
+<p id="nText">Build balanced meals using vegetables, suitable portions of grains or injera, and protein foods.</p>
+<ul id="nList">
+<li>Vegetables: include a generous variety.</li>
+<li>Protein: lentils, beans, eggs, fish or lean meat.</li>
+<li>Carbohydrates: manage portions of injera, bread, rice and potatoes.</li>
+<li>Water: choose water instead of sweetened drinks.</li>
+<li>Physical activity: follow an activity plan appropriate for your health.</li>
+</ul>
+</article>
+</main>
+
+<footer>
+<p>FAYYAA FI NYAATA BY ABAYWORLD</p>
+<p id="disclaimer">For health education only. Not a substitute for professional medical care.</p>
+<p>© 2026 Abayworld</p>
+</footer>
+
+<script>
+const translations={
+en:{
+tagline:"Healthy food, healthy life!",welcomeTitle:"Welcome to our health education app!",
+welcomeText:"Learn about nutrition, diabetes prevention and healthy Ethiopian foods.",
+explore:"Explore health topics",diabetesCard:"Diabetes",teffCard:"Teff and Injera",
+vegetableCard:"Fruits and Vegetables",nutritionCard:"Healthy Nutrition",
+homeTitle:"Your health matters",homeText:"Explore our educational topics above. Information is designed to support healthy choices using familiar Ethiopian foods.",
+back:"Back",dTitle:"Understanding Diabetes",
+dText:"Diabetes mellitus is a condition in which blood glucose becomes too high because the body does not make enough insulin or cannot use insulin effectively.",
+dTypes:"Main types",dSigns:"Common symptoms",dSignsText:"Excessive thirst, frequent urination, unexplained weight loss, tiredness and blurred vision.",
+dTest:"Laboratory diagnosis",dTestText:"Tests include fasting plasma glucose, HbA1c and oral glucose tolerance test. Diagnosis should be made by a qualified healthcare professional.",
+warning:"Important:",dWarning:"This app provides education, not personal diagnosis or treatment. Seek medical care for testing and advice.",
+tTitle:"Teff and Injera in Diabetes",tText:"Teff is a traditional Ethiopian grain. It provides carbohydrates, fibre and minerals. Teff injera can be included in a balanced diet for people with diabetes.",
+tTips:"Healthy eating tips",tNote:"There is no single injera portion suitable for everyone. Individual needs depend on blood glucose, activity, medicines and other health factors.",
+vTitle:"Fruits and Vegetables",vText:"Vegetables provide fibre, vitamins and minerals. Include a variety of vegetables in daily meals.",
+vNote:"Whole fruits are generally preferable to fruit juice because they contain fibre.",
+nTitle:"Balanced Ethiopian Meals",nText:"Build balanced meals using vegetables, suitable portions of grains or injera, and protein foods.",
+disclaimer:"For health education only. Not a substitute for professional medical care."
+},
+om:{
+tagline:"Nyaata fayya qabeessa, jireenya fayya qabeessa!",
+welcomeTitle:"Gara appii barnoota fayyaa keenyaatti baga nagaan dhuftan!",
+welcomeText:"Waa'ee soorataa, ittisa dhukkuba sukkaaraa fi nyaata Itoophiyaa baradhaa.",
+explore:"Mata dureewwan fayyaa",diabetesCard:"Dhukkuba Sukkaaraa",teffCard:"Xaafii fi Injera",
+vegetableCard:"Muduraa fi Kuduraa",nutritionCard:"Soorata Fayya Qabeessa",
+homeTitle:"Fayyaan keessan barbaachisaa dha",homeText:"Mata dureewwan armaan olii keessaa baradhaa. Nyaata Itoophiyaa fayya qabeessa filachuuf odeeffannoo argadhaa.",
+back:"Duubatti",dTitle:"Dhukkuba Sukkaaraa Hubachuu",
+dText:"Dhukkubni sukkaaraa haala sukkaarri dhiigaa ol ka'uudha. Kunis qaamni insuliinii gahaa waan hin oomishneef ykn insuliinii sirriitti fayyadamuu waan hin dandeenyeef ta'a.",
+dTypes:"Gosoota ijoo",dSigns:"Mallattoolee beekamoo",dSignsText:"Dheebuu baay'achuu, fincaan baay'isuu, ulfaatina qaamaa sababa malee hir'achuu, dadhabbii fi ija dukkanaa'uu.",
+dTest:"Qorannoo laaboraatorii",dTestText:"Qorannoowwan FBS, HbA1c fi OGTT ni dabalatu. Diagnoosiin ogeessa fayyaa gahumsa qabuun mirkanaa'uu qaba.",
+warning:"Hubachiisa:",dWarning:"Appiin kun barnoota fayyaa qofaaf. Diagnoosii ykn yaala dhuunfaa bakka hin bu'u.",
+tTitle:"Xaafii, Injera fi Dhukkuba Sukkaaraa",tText:"Xaafiin midhaan aadaa Itoophiyaa ti. Kaarboohayidireetii, faayibarii fi albuuda qaamaaf barbaachisu qaba. Injeraan xaafii irraa hojjetame nyaata madaalawaa keessatti hammatamuu danda'a.",
+tTips:"Gorsa nyaataa",tNote:"Hammamni injeraa nama hundaaf walfakkaataa miti. Fedhiin namaa sadarkaa sukkaaraa, sochii qaamaa fi qoricha irratti hundaa'a.",
+vTitle:"Muduraa fi Kuduraa",vText:"Kuduraan faayibarii, vitaaminii fi albuuda qaamaaf barbaachisu kenna.",
+vNote:"Muduraa guutuu nyaachuun dhangala'aa muduraa caalaa filatamaadha.",
+nTitle:"Nyaata Madaalawaa Itoophiyaa",nText:"Nyaata madaalawaa keessatti kuduraa, injera hamma madaalawaa fi nyaata pirootiinii dabaladhaa.",
+disclaimer:"Barnoota fayyaa qofaaf. Tajaajila ogeessa fayyaa hin bakka bu'u."
+},
+am:{
+tagline:"ጤናማ ምግብ፣ ጤናማ ሕይወት!",
+welcomeTitle:"ወደ ጤና ትምህርት መተግበሪያችን እንኳን በደህና መጡ!",
+welcomeText:"ስለ አመጋገብ፣ ስለ ስኳር በሽታ መከላከል እና ስለ ኢትዮጵያዊ ጤናማ ምግቦች ይማሩ።",
+explore:"የጤና ርዕሶች",diabetesCard:"የስኳር በሽታ",teffCard:"ጤፍ እና እንጀራ",
+vegetableCard:"ፍራፍሬና አትክልት",nutritionCard:"ጤናማ አመጋገብ",
+homeTitle:"ጤናዎ ያስፈልጋል",homeText:"ከላይ ያሉትን የትምህርት ርዕሶች ይመልከቱ። በኢትዮጵያዊ ምግቦች ላይ የተመሠረተ ጤናማ ምርጫ ለማድረግ ይማሩ።",
+back:"ተመለስ",dTitle:"ስለ ስኳር በሽታ መረዳት",
+dText:"የስኳር በሽታ ማለት ሰውነት በቂ ኢንሱሊን ሳያመነጭ ወይም ኢንሱሊንን በትክክል መጠቀም ሳይችል የደም ስኳር ከፍ የሚልበት ሁኔታ ነው።",
+dTypes:"ዋና ዋና ዓይነቶች",dSigns:"የተለመዱ ምልክቶች",dSignsText:"ከመጠን በላይ መጠማት፣ ብዙ ጊዜ መሽናት፣ ያለምክንያት ክብደት መቀነስ፣ ድካም እና የዓይን ብዥታ።",
+dTest:"የላቦራቶሪ ምርመራ",dTestText:"FBS፣ HbA1c እና OGTT የሚባሉ ምርመራዎች ይካተታሉ። ምርመራው በባለሙያ መረጋገጥ አለበት።",
+warning:"አስፈላጊ:",dWarning:"ይህ መተግበሪያ የጤና ትምህርት ብቻ ይሰጣል። የሐኪም ምርመራንና ሕክምናን አይተካም።",
+tTitle:"ጤፍ፣ እንጀራ እና ስኳር በሽታ",tText:"ጤፍ ባህላዊ የኢትዮጵያ እህል ነው። ካርቦሃይድሬት፣ ፋይበር እና ማዕድናት ይዟል። የጤፍ እንጀራ በተመጣጠነ አመጋገብ ውስጥ ሊካተት ይችላል።",
+tTips:"ጤናማ የአመጋገብ ምክሮች",tNote:"ለሁሉም ሰው ተመሳሳይ የእንጀራ መጠን የለም። ፍላጎቱ በደም ስኳር፣ በእንቅስቃሴ እና በመድኃኒት ላይ ይመረኮዛል።",
+vTitle:"ፍራፍሬና አትክልት",vText:"አትክልቶች ፋይበር፣ ቫይታሚንና ማዕድናት ይሰጣሉ።",
+vNote:"ሙሉ ፍራፍሬ መመገብ ከፍራፍሬ ጭማቂ ይልቅ ብዙ ጊዜ ይመረጣል።",
+nTitle:"የተመጣጠነ የኢትዮጵያ ምግብ",nText:"አትክልት፣ ተመጣጣኝ የእህል ወይም የእንጀራ መጠን እና ፕሮቲን ያላቸውን ምግቦች ያካትቱ።",
+disclaimer:"ለጤና ትምህርት ብቻ። የባለሙያ የሕክምና እንክብካቤን አይተካም።"
+}
+};
+
+const lists={
+en:{
+dList:["Type 1 diabetes","Type 2 diabetes","Gestational diabetes"],
+tList:["Injera contains carbohydrates and can raise blood glucose.","Pay attention to portion size.","Eat injera with vegetables and protein-rich foods such as shiro, beans, lentils, eggs or fish.","Choose whole-grain teff where possible.","Limit sugary drinks and excess added sugar."],
+vList:["Gomen and other leafy greens","Carrots and cabbage","Tomatoes and cucumber","Avocado","Whole fruits in sensible portions"],
+nList:["Vegetables: include a generous variety.","Protein: lentils, beans, eggs, fish or lean meat.","Carbohydrates: manage portions of injera, bread, rice and potatoes.","Water: choose water instead of sweetened drinks.","Physical activity: follow an activity plan appropriate for your health."]
+},
+om:{
+dList:["Dhukkuba sukkaaraa gosa 1","Dhukkuba sukkaaraa gosa 2","Dhukkuba sukkaaraa yeroo ulfaa"],
+tList:["Injera kaarboohayidireetii qaba; sukkaara dhiigaa ol kaasuu danda'a.","Hamma injeraa nyaattan eeggadhaa.","Injera kuduraa fi shiro, baaqelaa, misira, hanqaaquu ykn qurxummii wajjin nyaadhaa.","Yoo danda'ame xaafii guutuu filadhaa.","Dhangala'aa sukkaara dabalame qabu hir'isaa."],
+vList:["Goommanii fi kuduraa magariisa biroo","Karootii fi raafuu","Timaatimaa fi kukumbaarii","Avokaadoo","Muduraa guutuu hamma madaalawaa"],
+nList:["Kuduraa: gosoota adda addaa nyaadhaa.","Pirootiinii: misira, baaqelaa, hanqaaquu, qurxummii ykn foon.","Kaarboohayidireetii: hamma injeraa, daabboo, ruuzii fi dinichaa eeggadhaa.","Bishaan: dhangala'aa sukkaara qabu bakka buusaa.","Sochii qaamaa: haala fayyaa keessaniif mijatu hordofaa."]
+},
+am:{
+dList:["የመጀመሪያ ዓይነት ስኳር በሽታ","ሁለተኛ ዓይነት ስኳር በሽታ","በእርግዝና ጊዜ የሚከሰት ስኳር በሽታ"],
+tList:["እንጀራ ካርቦሃይድሬት ስላለው የደም ስኳርን ሊያሳድግ ይችላል።","የሚመገቡትን መጠን ይቆጣጠሩ።","እንጀራን ከአትክልትና ከሽሮ፣ ባቄላ፣ ምስር፣ እንቁላል ወይም ዓሳ ጋር ይመገቡ።","ከተቻለ ሙሉ ጤፍ ይምረጡ።","ስኳር የተጨመረባቸውን መጠጦች ይቀንሱ።"],
+vList:["ጎመንና ሌሎች ቅጠላ ቅጠሎች","ካሮትና ጎመን","ቲማቲምና ኩከምበር","አቮካዶ","ሙሉ ፍራፍሬ በተመጣጣኝ መጠን"],
+nList:["አትክልት፦ የተለያዩ ዓይነቶችን ያካትቱ።","ፕሮቲን፦ ምስር፣ ባቄላ፣ እንቁላል፣ ዓሳ ወይም ቅባት ያነሰ ሥጋ።","ካርቦሃይድሬት፦ የእንጀራ፣ ዳቦ፣ ሩዝና ድንች መጠን ይቆጣጠሩ።","ውሃ፦ ጣፋጭ መጠጦችን በውሃ ይተኩ።","የአካል እንቅስቃሴ፦ ለጤናዎ የሚስማማ እንቅስቃሴ ያድርጉ።"]
+}
+};
+
+function changeLanguage(){
+const lang=document.getElementById("language").value;
+document.documentElement.lang=lang;
+const data=translations[lang];
+Object.keys(data).forEach(id=>{
+const el=document.getElementById(id);
+if(el)el.textContent=data[id];
+});
+for(const [id,key] of [["dList","dList"],["tList","tList"],["vList","vList"],["nList","nList"]]){
+const el=document.getElementById(id);
+el.innerHTML="";
+lists[lang][key].forEach(item=>{
+const li=document.createElement("li");
+li.textContent=item;
+el.appendChild(li);
+});
+}
+["back1","back2","back3","back4"].forEach(id=>{
+document.getElementById(id).textContent=data.back;
+});
+}
+function showSection(id){
+["home","diabetes","teff","vegetables","nutrition"].forEach(section=>{
+document.getElementById(section).classList.add("hidden");
+});
+document.getElementById(id).classList.remove("hidden");
+window.scrollTo(0,0);
+}
+function goHome(){showSection("home");}
+changeLanguage();
+</script>
+</body>
+</html>

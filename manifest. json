@@ -1,0 +1,8 @@
+{
+  "name": "Fayyaa fi Nyaata",
+  "short_name": "Fayyaa",
+  "start_url": "/fayyaa-fi-nyaata/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000"
+}

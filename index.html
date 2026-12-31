@@ -1,164 +1,182 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fayyaa fi Nyaata - Health & Nutrition</title>
-  <style>
-    :root {
-      --primary: #1b6b3a;
-      --primary-light: #e6f4ea;
-      --bg: #f5f7f6;
-      --card: #ffffff;
-      --text: #1f2933;
-      --muted: #52606d;
-      --accent: #d97706;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 40px; }
-    header { background: var(--primary); color: #fff; padding: 16px; text-align: center; position: sticky; top: 0; z-index: 10; }
-    header select { padding: 8px 16px; border-radius: 8px; border: none; font-size: 16px; font-weight: 600; background: #fff; color: var(--text); }
-    .container { max-width: 600px; margin: 0 auto; padding: 16px; }
-    .hero { background: var(--primary-light); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
-    .hero h1 { color: var(--primary); font-size: 24px; margin-bottom: 8px; }
-    .hero p { color: var(--text); font-size: 15px; }
-    h2.section-title { color: var(--primary); font-size: 20px; margin-bottom: 14px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-    .card-btn {
-      background: var(--card); border: 2px solid transparent; border-radius: 16px;
-      padding: 20px 12px; text-align: center; cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06); transition: 0.2s;
-    }
-    .card-btn:hover, .card-btn.active { border-color: var(--primary); background: var(--primary-light); }
-    .card-btn .icon { font-size: 36px; display: block; margin-bottom: 8px; }
-    .card-btn span.label { font-weight: 700; font-size: 15px; color: var(--text); display: block; }
-    .detail-panel { display: none; background: var(--card); border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    .detail-panel.active { display: block; animation: fadeIn 0.25s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .detail-panel h3 { color: var(--primary); font-size: 20px; margin-bottom: 10px; border-bottom: 2px solid var(--primary-light); padding-bottom: 6px; }
-    .detail-panel h4 { color: #0f5132; font-size: 16px; margin: 14px 0 6px; }
-    .detail-panel ul { padding-left: 20px; margin-bottom: 10px; }
-    .detail-panel li { margin-bottom: 6px; font-size: 14.5px; }
-    .badge { display: inline-block; background: var(--primary-light); color: var(--primary); font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
-    .bmi-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; margin-top: 12px; }
-    .bmi-box input { width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; }
-    .bmi-box button { width: 100%; background: var(--primary); color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; }
-    .bmi-result { margin-top: 12px; font-weight: 700; font-size: 15px; color: var(--primary); }
-    .summary-box { background: var(--card); border-radius: 16px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-    .summary-box h3 { color: var(--primary); margin-bottom: 8px; }
-    .warning { background: #fef3c7; border-left: 4px solid var(--accent); padding: 10px 12px; border-radius: 6px; font-size: 13.5px; margin-top: 10px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b45">
+<title>Fayyaa Fi Nyaata by Abayworld</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f7f3;color:#24352b;line-height:1.6}
+header{background:#176b45;color:white;text-align:center;padding:25px 12px}
+header h1{margin:0;font-size:27px}
+header p{margin:5px}
+select,button{padding:11px;border:0;border-radius:8px;background:#176b45;color:white;margin:3px;cursor:pointer}
+header select{background:white;color:#176b45}
+nav{background:white;padding:10px;display:flex;justify-content:center;flex-wrap:wrap;position:sticky;top:0;z-index:2}
+main{max-width:850px;margin:auto;padding:14px}
+.card{background:white;padding:18px;margin:14px 0;border-radius:13px;box-shadow:0 2px 9px #0001}
+h2{color:#176b45}
+.food{background:#eaf5ed;padding:12px;margin:10px 0;border-radius:9px}
+footer{background:#176b45;color:white;text-align:center;padding:20px}
+a{color:#176b45}
+.hidden{display:none}
+</style>
 </head>
 <body>
 
 <header>
-  <select id="langSelect" aria-label="Language">
-    <option value="en">English</option>
-  </select>
+<h1>🌿 Fayyaa Fi Nyaata</h1>
+<p>by Abayworld</p>
+<p>Healthy Food • Healthy Life</p>
+<select id="lang" onchange="languageChange()">
+<option value="en">English</option>
+<option value="om">Afaan Oromo</option>
+<option value="am">አማርኛ</option>
+</select>
 </header>
 
-<div class="container">
-  <div class="hero">
-    <h1>Welcome to our health education app!</h1>
-    <p>Learn about nutrition, diabetes &amp; hypertension prevention, and healthy Ethiopian foods.</p>
-  </div>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('nutrition')">Nutrition</button>
+<button onclick="show('diabetes')">Diabetes</button>
+<button onclick="show('disease')">Diseases</button>
+<button onclick="show('lab')">Laboratory</button>
+<button onclick="show('about')">About</button>
+</nav>
 
-  <h2 class="section-title">Explore health topics (Tap any card)</h2>
+<main>
+<section id="home" class="card">
+<h2 id="welcome">Welcome to Fayyaa Fi Nyaata!</h2>
+<p id="intro">Your guide to healthy eating and disease prevention.</p>
+<h3>Our mission</h3>
+<p>To improve community health through accessible nutrition and health education.</p>
+<div class="food">🥗 Healthy nutrition</div>
+<div class="food">🩺 Disease prevention</div>
+<div class="food">🌿 Healthy lifestyle</div>
+</section>
 
-  <div class="grid">
-    <button class="card-btn active" onclick="openTopic('diabetes', this)">
-      <span class="icon">🩺</span>
-      <span class="label">Diabetes &amp; Hypertension</span>
-    </button>
-    <button class="card-btn" onclick="openTopic('teff', this)">
-      <span class="icon">🫓</span>
-      <span class="label">Teff and Injera</span>
-    </button>
-    <button class="card-btn" onclick="openTopic('veg', this)">
-      <span class="icon">🥦</span>
-      <span class="label">Fruits and Vegetables</span>
-    </button>
-    <button class="card-btn" onclick="openTopic('nutrition', this)">
-      <span class="icon">🥗</span>
-      <span class="label">Ethiopian Diet &amp; BMI</span>
-    </button>
-  </div>
+<section id="nutrition" class="card hidden">
+<h2>🥗 Ethiopian Food and Nutrition</h2>
+<div class="food">
+<h3>Teff and Injera</h3>
+<p>Teff is a nutritious whole grain containing fiber, protein and minerals. Choose suitable injera portions and balance your meal with vegetables and protein.</p>
+</div>
+<div class="food">
+<h3>Kuduraa - Vegetables</h3>
+<p>Cabbage, spinach, carrots, tomatoes, broccoli and other seasonal vegetables provide vitamins and fiber.</p>
+</div>
+<div class="food">
+<h3>Muduraa - Fruits</h3>
+<p>Enjoy fresh oranges, papaya, bananas, avocado and other fruits in appropriate portions.</p>
+</div>
+<div class="food">
+<h3>Protein</h3>
+<p>Beans, lentils, peas, eggs, fish and lean meat support body growth and repair.</p>
+</div>
+<div class="food">
+<h3>Water</h3>
+<p>Drink safe water regularly to maintain hydration.</p>
+</div>
+</section>
 
-  <!-- TOPIC 1: DIABETES & HYPERTENSION -->
-  <div id="diabetes" class="detail-panel active">
-    <span class="badge">Clinical &amp; Home Guide</span>
-    <h3>Diabetes &amp; Hypertension</h3>
-    
-    <h4>1. Main Types</h4>
-    <ul>
-      <li><strong>Type 1 Diabetes:</strong> The body stops making insulin; usually starts in youth and requires daily insulin.</li>
-      <li><strong>Type 2 Diabetes:</strong> Most common in adults; the body does not use insulin well. Linked to diet, inactivity, and family history.</li>
-      <li><strong>Gestational Diabetes:</strong> High blood sugar appearing during pregnancy.</li>
-      <li><strong>Hypertension (High Blood Pressure):</strong> Blood pressure consistently at or above <strong>140/90 mmHg</strong> (or 130/80 mmHg in diabetic patients). Often has no early symptoms ("silent killer").</li>
-    </ul>
+<section id="diabetes" class="card hidden">
+<h2>🩺 Diabetes-Friendly Ethiopian Diet</h2>
+<p>Diabetes is a condition characterized by high blood glucose. Healthy eating and appropriate medical care help manage it.</p>
+<h3>Balanced plate method</h3>
+<div class="food">
+<b>½ plate:</b> Non-starchy vegetables such as cabbage, spinach and broccoli.
+</div>
+<div class="food">
+<b>¼ plate:</b> Protein such as beans, fish, eggs or lean meat.
+</div>
+<div class="food">
+<b>¼ plate:</b> Carbohydrates such as injera, teff or other grains.
+</div>
+<h3>Understanding injera</h3>
+<ul>
+<li>Teff injera can be part of a diabetes-friendly diet.</li>
+<li>Injera still contains carbohydrates and affects blood glucose.</li>
+<li>Pay attention to portion size.</li>
+<li>Combine injera with vegetables and protein.</li>
+<li>Monitor blood glucose as advised by your healthcare professional.</li>
+</ul>
+<h3>Sample Ethiopian daily meal plan</h3>
+<div class="food"><b>Breakfast:</b> Boiled egg, a suitable portion of whole-grain bread and vegetables.</div>
+<div class="food"><b>Lunch:</b> Teff injera, vegetable wot and lentils.</div>
+<div class="food"><b>Snack:</b> A small portion of fresh fruit.</div>
+<div class="food"><b>Dinner:</b> Vegetables, beans and a suitable portion of injera.</div>
+<p><b>Important:</b> This is an educational example, not an individualized prescription. Meal portions should account for medication, glucose readings, activity and personal nutritional needs. Do not stop prescribed medication.</p>
+</section>
 
-    <h4>2. Important Lab Investigations</h4>
-    <ul>
-      <li><strong>Fasting Blood Sugar (FBS):</strong> Normal is 70–99 mg/dL. Diabetes is &ge; 126 mg/dL after 8 hours without food.</li>
-      <li><strong>HbA1c (3-Month Average):</strong> Measures average blood sugar over 2–3 months. Target for most diabetics is below <strong>7.0%</strong>.</li>
-      <li><strong>Random Blood Sugar (RBS):</strong> &ge; 200 mg/dL with symptoms (excessive thirst, frequent urination).</li>
-      <li><strong>Kidney &amp; Heart Checks:</strong> Serum Creatinine, Urine Protein/Albumin (microalbuminuria), Lipid Profile (cholesterol), and ECG.</li>
-    </ul>
+<section id="disease" class="card hidden">
+<h2>❤️ Disease Prevention</h2>
+<div class="food">
+<h3>Hypertension</h3>
+<p>Limit excess salt, eat vegetables, exercise regularly and monitor blood pressure.</p>
+</div>
+<div class="food">
+<h3>Obesity</h3>
+<p>Balanced meals, regular physical activity and healthy lifestyle habits can help maintain a healthy weight.</p>
+</div>
+<div class="food">
+<h3>Malnutrition</h3>
+<p>Eat a diverse diet containing energy, protein, vitamins and minerals. Seek medical assessment when needed.</p>
+</div>
+</section>
 
-    <h4>3. Home Management &amp; Monitoring</h4>
-    <ul>
-      <li><strong>Check Regularly:</strong> Record fasting blood sugar and sitting blood pressure (after 5 minutes of rest) in a notebook.</li>
-      <li><strong>Physical Activity:</strong> Walk briskly for at least <strong>30 minutes a day</strong>, 5 days a week.</li>
-      <li><strong>Medication Adherence:</strong> Take prescribed pills or insulin on time every day—never stop even if you feel well.</li>
-      <li><strong>Foot &amp; Eye Care:</strong> Wash and inspect feet daily for cuts or numbness; get an annual eye exam.</li>
-    </ul>
-    <div class="warning">
-      <strong>Seek urgent clinic care if:</strong> Blood sugar is above 300 mg/dL or below 70 mg/dL (sweating, shaking, confusion), or blood pressure exceeds 180/120 mmHg with headache or chest pain.
-    </div>
-  </div>
+<section id="lab" class="card hidden">
+<h2>🔬 Medical Laboratory Education</h2>
+<p>Learn about common laboratory investigations and their importance.</p>
+<div class="food"><b>Blood glucose:</b> Helps assess blood sugar levels.</div>
+<div class="food"><b>Complete Blood Count (CBC):</b> Measures different blood cell components.</div>
+<div class="food"><b>Lipid profile:</b> Measures blood cholesterol and triglycerides.</div>
+<div class="food"><b>Urinalysis:</b> Examines urine characteristics and components.</div>
+<p>Laboratory results should be interpreted alongside clinical findings by qualified healthcare professionals.</p>
+</section>
 
-  <!-- TOPIC 2: TEFF AND INJERA -->
-  <div id="teff" class="detail-panel">
-    <span class="badge">Ethiopian Staple Food</span>
-    <h3>Teff and Injera Nutrition</h3>
-    <p>Teff is a nutrient-dense, gluten-free ancient grain rich in dietary fiber, iron, calcium, and resistant starch.</p>
+<section id="about" class="card hidden">
+<h2>About Abayworld</h2>
+<p>Created by Abayneh Tenkolu.</p>
+<p>Medical Laboratory Professional.</p>
+<p>Our mission is to make nutrition and health education accessible in Afaan Oromo, Amharic and English.</p>
+<h3>Follow our YouTube channel</h3>
+<a href="https://youtube.com/@abayyetlij" target="_blank">Subscribe to Abayworld YouTube</a>
+</section>
+</main>
 
-    <h4>Red/Brown Teff vs. White Teff</h4>
-    <ul>
-      <li><strong>Red &amp; Mixed Teff (Key/Sergegna):</strong> Higher in iron, fiber, and polyphenols. Digests more slowly, causing a gentler rise in blood sugar—<strong>best choice for Diabetes</strong>.</li>
-      <li><strong>White Teff (Nech):</strong> Still nutritious, but slightly lower in fiber than red teff.</li>
-      <li><strong>Fermentation Benefit:</strong> Traditional 2–3 day fermentation lowers phytic acid (improving mineral absorption) and reduces the glycemic response compared to unfermented white bread.</li>
-    </ul>
+<footer>
+<p>© 2027 Fayyaa Fi Nyaata by Abayworld</p>
+<p>Healthy Food • Healthy Life 🌿</p>
+<p>General educational information, not a substitute for medical care.</p>
+</footer>
 
-    <h4>How to Eat Injera Safely</h4>
-    <ul>
-      <li><strong>Control Portions:</strong> Limit injera to <strong>1 to 1.5 medium rolls</strong> per meal rather than 2–3 large pieces.</li>
-      <li><strong>Avoid Mixing White Flour:</strong> Do not mix refined white wheat flour (<em>Fino</em>) into teff batter, as it spikes blood glucose rapidly.</li>
-      <li><strong>Pair with Protein &amp; Fiber:</strong> Eat injera alongside <em>Shiro</em>, <em>Misir</em> (lentils), and <em>Gomen</em> (kale) to slow down sugar absorption.</li>
-    </ul>
-  </div>
-
-  <!-- TOPIC 3: FRUITS AND VEGETABLES -->
-  <div id="veg" class="detail-panel">
-    <span class="badge">Protective Foods</span>
-    <h3>Fruits &amp; Vegetables for Diabetes &amp; BP</h3>
-    <p>Vegetables and whole fruits provide potassium, magnesium, and soluble fiber that lower blood pressure and stabilize blood sugar.</p>
-
-    <h4>Best Local Vegetables (Eat Freely)</h4>
-    <ul>
-      <li><strong>Leafy Greens:</strong> <em>Gomen</em> (Ethiopian kale/collard greens), spinach (<em>Kosta</em>), and Swiss chard.</li>
-      <li><strong>Non-Starchy Veggies:</strong> Cabbage (<em>Tikil Gomen</em>), green beans (<em>Fossolia</em>), tomatoes, onions, garlic, carrots, and zucchini.</li>
-      <li><strong>Limit Starchy Roots:</strong> Keep potatoes (<em>Dinich</em>) and sweet potatoes to small portions (quarter of your plate).</li>
-    </ul>
-
-    <h4>Smart Fruit Choices</h4>
-    <ul>
-      <li><strong>Low-Sugar Fruits:</strong> Avocado (healthy fats, great for heart health), papaya, guava (<em>Zeytuna</em>), oranges, and apples.</li>
-      <li><strong>Portion Rule:</strong> Eat 1 small whole fruit at a time instead of fruit juice (<em>Squeezed juice</em> removes fiber and spikes blood sugar).</li>
-    </ul>
-  </div>
-
-  <!-- TOPIC 4: ETHIOPIAN FOOD HABITS & BMI -->
-  <div id="nutrition" class="detail-panel">
-    <span class="badge">Daily Eating Habits &amp; Screening</span>
-
+<script>
+const translations={
+en:{
+welcome:"Welcome to Fayyaa Fi Nyaata!",
+intro:"Your guide to healthy eating and disease prevention."
+},
+om:{
+welcome:"Baga gara Fayyaa Fi Nyaata dhuftan!",
+intro:"Qajeelfama nyaata fayya qabeessaa fi ittisa dhukkubaa."
+},
+am:{
+welcome:"ወደ ጤና እና ምግብ በደህና መጡ!",
+intro:"ስለ ጤናማ አመጋገብ እና በሽታ መከላከል ይማሩ።"
+}
+};
+function languageChange(){
+let l=document.getElementById('lang').value;
+document.getElementById('welcome').textContent=translations[l].welcome;
+document.getElementById('intro').textContent=translations[l].intro;
+}
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>

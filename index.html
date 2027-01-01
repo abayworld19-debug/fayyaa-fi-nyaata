@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fayyaa fi Nyaata Manaa — Ethiopia Health &amp; BMI App</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --ink: #17231c;
+      --muted: #526358;
+      --accent: #186a3b;
+      --accent-soft: #e6f4ec;
+      --summary-bg: #124e2c;
+      --border: #d7e2db;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 1.1rem 1rem;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    header h1 { margin: 0; font-size: 1.3rem; }
+    header p { margin: 0.2rem 0 0; font-size: 0.88rem; opacity: 0.92; }
+    .lang-bar { display: flex; gap: 0.4rem; }
+    .lang-btn {
+      width: auto;
+      margin: 0;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.55);
+      background: transparent;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #fff;
+      color: var(--accent);
+      border-color: #fff;
+    }
+    main {
+      max-width: 960px;
+      margin: 1.2rem auto 2.5rem;
+      padding: 0 1rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .summary-banner {
+      background: var(--summary-bg);
+      color: #fff;
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+    }
+    .summary-banner h2 {
+      margin: 0 0 0.55rem;
+      font-size: 1.08rem;
+      color: #b8f2cf;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.75rem;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+    }
+    .stat-label { font-size: 0.78rem; opacity: 0.85; }
+    .stat-val { font-size: 1.1rem; font-weight: 700; margin-top: 0.15rem; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+    h2 { margin: 0 0 0.65rem; font-size: 1.05rem; }
+    label { display: block; font-size: 0.86rem; color: var(--muted); margin-top: 0.55rem; }
+    input, select, button {
+      width: 100%;
+      padding: 0.55rem 0.65rem;
+      margin-top: 0.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.85rem;
+    }
+    .result-box {
+      margin-top: 0.75rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      font-size: 0.9rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td { text-align: left; padding: 0.45rem 0.35rem; border-bottom: 1px solid var(--border); }
+    ul { margin: 0.35rem 0 0; padding-left: 1.2rem; }
+    li { margin-bottom: 0.35rem; }
+    .small { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1 id="appTitle">Fayyaa fi Nyaata Manaa / Home Health &amp; Nutrition</h1>
+        <p id="appSub">Buddeena (Injera), Sochii Qaamaa Guyyaa, fi Shallaggii BMI Itoophiyaa</p>
+      </div>
+      <div class="lang-bar" role="group" aria-label="Language switch">
+        <button class="lang-btn active" data-lang="both" type="button">Afaan Oromoo + EN</button>
+        <button class="lang-btn" data-lang="om" type="button">Afaan Oromoo</button>
+        <button class="lang-btn" data-lang="en" type="button">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="summary-banner" aria-live="polite">
+      <h2 id="sumHeading">Cuunfaa Fayyaa fi BMI Guyyaa / Daily BMI &amp; Health Summary</h2>
+      <div class="summary-grid">
+        <div class="stat-box">
+          <div class="stat-label" id="lblSumBmi">BMI fi Haala Qaamaa / BMI Status</div>
+          <div class="stat-val" id="valSumBmi">22.5</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" id="lblSumKcal">Anniisaa Nyaataa / Estimated Meal</div>
+          <div class="stat-val" id="valSumKcal">~450 kcal</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" id="lblSumFit">Galma Sochii / Daily Fitness Goal</div>
+          <div class="stat-val" id="valSumFit">30 min · 8,000 steps</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" id="lblSumTip">Gorsa Gabaabaa / Quick Tip</div>
+          <div class="stat-val" id="valSumTip" style="font-size:0.88rem;font-weight:500;"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2 id="bmiTitle">1. Shallaggii BMI / BMI Calculator</h2>
+        <label for="weight" id="lblWeight">Ulfaatina Qaamaa (kg) / Weight (kg)</label>
+        <input id="weight" type="number" min="20" max="250" value="65" />
+
+        <label for="height" id="lblHeight">Dheerina (cm) / Height (cm)</label>
+        <input id="height" type="number" min="100" max="230" value="170" />
+
+        <label for="fastingMode" id="lblMode">Haala Nyaataa (FBDG) / Dietary Pattern</label>
+        <select id="fastingMode">
+          <option value="nonfast">Sooma malee / Non-fasting (3–4 buddeena/day)</option>
+          <option value="fast">Guyyaa soomaa / Fasting day (3–4 buddeena/day)</option>
+        </select>
+
+        <button class="primary" id="btnBmi" type="button">BMI Shallagi / Calculate BMI</button>
+        <div id="bmiBox" class="result-box"></div>
+      </section>
+
+      <section class="card">
+        <h2 id="nutTitle">2. Nyaata Manaa (Buddeena) / Home Nutrition</h2>
+        <label for="injeraQty" id="lblInjera">Lakkoofsa Buddeenaa (giddu-galeessa) / Injera pieces</label>
+        <input id="injeraQty" type="number" min="0" max="12" step="0.5" value="2" />
+
+        <label for="wotSelect" id="lblWot">Ittoo fi Waanta Waliin Nyaatamu / Accompaniment</label>
+        <select id="wotSelect">
+          <option value="shiro">Shiroo / Shiro stew (~180 kcal)</option>
+          <option value="misir">Misira / Lentil stew (~160 kcal)</option>
+          <option value="gomen">Raafuu fi Kuduraa / Gomen &amp; veggies (~110 kcal)</option>
+          <option value="beyaynet">Bayaayinatuu / Mixed fasting plate (~260 kcal)</option>
+          <option value="doro">Ittoo Foonii / Meat or Doro stew (~280 kcal)</option>
+        </select>
+
+        <button class="primary" id="btnMeal" type="button">Nyaata Shallagi / Estimate Meal</button>
+        <div id="mealBox" class="result-box"></div>
+        <p class="small" id="nutNote"></p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2 id="guideTitle">3. Qajeelfama Nyaata Manaa Itoophiyaa / Home Nutrition Guide (FBDG)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th id="thGroup">Garee Nyaataa / Group</th>
+            <th id="thServe">Hanga Guyyaa / Daily Guide</th>
+            <th id="thLocal">Fakkeenya Manaa / Local Foods</th>
+          </tr>
+        </thead>
+        <tbody id="guideBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2 id="fitTitle">4. Sochii Qaamaa Guyyaa (Mana Keessatti) / Daily Home Fitness</h2>
+      <label for="fitGoal" id="lblGoal">Kaayyoo Sochii / Fitness Focus</label>
+      <select id="fitGoal">
+        <option value="health">Fayyaa Waliigalaa / General Health &amp; Energy</option>
+        <option value="weight">Ulfaatina Hir'isuu / Weight Management</option>
+        <option value="strength">Jabina Maashaa / Home Bodyweight Strength</option>
+      </select>
+      <div id="fitBox" class="result-box"></div>
+      <p class="small" id="safetyNote"></p>
+    </section>
+  </main>
+
+  <script>
+    const INJERA_KCAL = 135;
+    const INJERA_CARBS = 29;
+    const INJERA_PROT = 4.5;
+    const WOT_KCAL = { shiro: 180, misir: 160, gomen: 110, beyaynet: 260, doro: 280 };
+
+    const COPY = {
+      both: {
+        appTitle: "Fayyaa fi Nyaata Manaa / Home Health & Nutrition",
+        appSub: "Buddeena (Injera), Sochii Qaamaa Guyyaa, fi Shallaggii BMI Itoophiyaa",
+        sumHeading: "Cuunfaa Fayyaa fi BMI Guyyaa / Daily BMI & Health Summary",
+        lblSumBmi: "BMI fi Haala Qaamaa / BMI Status",
+        lblSumKcal: "Anniisaa Nyaataa / Estimated Meal",
+        lblSumFit: "Galma Sochii / Daily Fitness Goal",
+        lblSumTip: "Gorsa Gabaabaa / Quick Tip",
+        bmiTitle: "1. Shallaggii BMI / BMI Calculator",
+        lblWeight: "Ulfaatina Qaamaa (kg) / Weight (kg)",
+        lblHeight: "Dheerina (cm) / Height (cm)",
+        lblMode: "Haala Nyaataa (FBDG) / Dietary Pattern",
+        btnBmi: "BMI Shallagi / Calculate BMI",
+        nutTitle: "2. Nyaata Manaa (Buddeena) / Home Nutrition",
+        lblInjera: "Lakkoofsa Buddeenaa / Injera pieces",
+        lblWot: "Ittoo Waliin Nyaatamu / Accompaniment",
+        btnMeal: "Nyaata Shallagi / Estimate Meal",
+        nutNote: "Tilmaama: Buddeenni 1 (~100g) ≈ 135 kcal, kaarboohayidireetii 29g, pirootiinii 4.5g.",
+        guideTitle: "3. Qajeelfama Nyaata Manaa Itoophiyaa / Home Nutrition Guide (FBDG)",
+        thGroup: "Garee Nyaataa / Food Group",
+        thServe: "Hanga Guyyaa / Daily Guide",
+        thLocal: "Fakkeenya Manaa / Home Examples",
+        fitTitle: "4. Sochii Qaamaa Guyyaa (Mana Keessatti) / Daily Home Fitness",

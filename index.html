@@ -264,3 +264,292 @@
         thServe: "Hanga Guyyaa / Daily Guide",
         thLocal: "Fakkeenya Manaa / Home Examples",
         fitTitle: "4. Sochii Qaamaa Guyyaa (Mana Keessatti) / Daily Home Fitness",
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087c65">
+<title>Health is Wealth | Ethiopia</title>
+
+<style>
+:root {
+ --green:#087c65;
+ --dark:#123c32;
+ --gold:#f1b83b;
+ --light:#eaf7f1;
+ --white:#fff;
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:#f7faf8;color:#26352f;line-height:1.7}
+header{background:var(--dark);color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;position:sticky;top:0;z-index:10}
+.logo{font-size:22px;font-weight:bold;color:var(--gold)}
+nav{display:flex;gap:13px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+select{padding:9px;border-radius:7px}
+.hero{background:linear-gradient(120deg,#075d4c,#138d6d);color:white;text-align:center;padding:85px 7%}
+.hero h1{font-size:42px;margin:0}
+.hero p{max-width:700px;margin:18px auto}
+.btn{display:inline-block;background:var(--gold);color:#183a2f;padding:12px 23px;border:0;border-radius:8px;text-decoration:none;font-weight:bold;cursor:pointer}
+section{padding:50px 7%}
+h2{color:var(--green);font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:25px}
+.card{background:white;padding:23px;border-radius:13px;box-shadow:0 3px 15px #0000000c}
+.card h3{color:var(--green)}
+.food{background:var(--light);padding:25px;border-radius:12px;margin:15px 0}
+.calculator{max-width:600px;background:white;padding:25px;border-radius:13px;box-shadow:0 3px 15px #00000012}
+input{width:100%;padding:13px;margin:7px 0 15px;border:1px solid #ccc;border-radius:7px;font-size:16px}
+.result{display:none;background:var(--light);padding:18px;border-radius:9px;margin-top:15px}
+table{width:100%;border-collapse:collapse;background:white}
+th,td{padding:12px;border:1px solid #ddd;text-align:left}
+th{background:var(--green);color:white}
+footer{background:var(--dark);color:white;padding:35px 7%;text-align:center}
+.note{font-size:13px;color:#64736b}
+@media(max-width:600px){
+ .hero h1{font-size:30px}
+ section{padding:35px 5%}
+ nav{gap:9px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">HEALTH IS WEALTH</div>
+ <nav>
+  <a href="#home" data-en="Home" data-om="Mana">Home</a>
+  <a href="#nutrition" data-en="Nutrition" data-om="Nyaata">Nutrition</a>
+  <a href="#injera" data-en="Injera" data-om="Injera">Injera</a>
+  <a href="#fitness" data-en="Fitness" data-om="Sochii qaamaa">Fitness</a>
+  <a href="#bmi" data-en="BMI Calculator" data-om="Shallaggii BMI">BMI</a>
+ </nav>
+ <select id="language" onchange="changeLanguage()">
+  <option value="en">English</option>
+  <option value="om">Afaan Oromoo</option>
+ </select>
+</header>
+
+<div class="hero" id="home">
+ <h1 data-en="HEALTH IS WEALTH" data-om="FAYYAAN QABEENYA">HEALTH IS WEALTH</h1>
+ <p data-en="Your health is your greatest wealth. Discover healthy Ethiopian foods, balanced nutrition, daily fitness and a healthier lifestyle."
+ data-om="Fayyaan qabeenya kee isa guddaa dha. Nyaata fayya qabeessa Itoophiyaa, soorata madaalawaa fi sochii qaamaa baradhu.">
+ Your health is your greatest wealth. Discover healthy Ethiopian foods, balanced nutrition, daily fitness and a healthier lifestyle.
+ </p>
+ <a href="#nutrition" class="btn" data-en="Explore Health Guide" data-om="Qajeelfama Fayyaa Ilaali">Explore Health Guide</a>
+</div>
+
+<section id="nutrition">
+ <h2 data-en="Healthy Nutrition" data-om="Nyaata Fayya Qabeessa">Healthy Nutrition</h2>
+ <p data-en="A balanced diet provides energy, supports growth and helps protect the body. Ethiopian traditional foods can be part of a healthy diet."
+ data-om="Nyaanni madaalawaan anniisaa kenna, guddina qaamaa deeggara, fayyaa eega. Nyaanni aadaa Itoophiyaa nyaata fayya qabeessa keessatti hirmaachuu danda'a.">
+ A balanced diet provides energy, supports growth and helps protect the body. Ethiopian traditional foods can be part of a healthy diet.
+ </p>
+
+ <div class="grid">
+  <div class="card">
+   <h3>Teff and Injera</h3>
+   <p>Provides carbohydrates and energy. Teff also contains fibre and minerals.</p>
+  </div>
+  <div class="card">
+   <h3>Shiro and Misir</h3>
+   <p>Plant protein, fibre and nutrients for a balanced meal.</p>
+  </div>
+  <div class="card">
+   <h3>Vegetables</h3>
+   <p>Gomen, cabbage, carrots and tomatoes provide vitamins and fibre.</p>
+  </div>
+  <div class="card">
+   <h3>Fruits</h3>
+   <p>Banana, papaya, mango and avocado add variety and nutrients.</p>
+  </div>
+  <div class="card">
+   <h3>Milk and Eggs</h3>
+   <p>Provide protein and important nutrients for the body.</p>
+  </div>
+  <div class="card">
+   <h3>Beans and Peas</h3>
+   <p>Affordable sources of plant protein, fibre and minerals.</p>
+  </div>
+ </div>
+</section>
+
+<section id="injera">
+ <h2>Injera and Ethiopian Food</h2>
+ <div class="food">
+  <h3>Is injera healthy?</h3>
+  <p>Yes. Teff injera can be included in a balanced diet. It provides carbohydrates and energy, as well as some fibre and minerals.</p>
+  <p>Combine injera with:</p>
+  <ul>
+   <li>Shiro or misir</li>
+   <li>Gomen and cabbage</li>
+   <li>Beans and peas</li>
+   <li>Eggs or fish</li>
+   <li>Fresh vegetables</li>
+  </ul>
+ </div>
+
+ <div class="food">
+  <h3>Healthy Ethiopian meal example</h3>
+  <p><b>Breakfast:</b> Porridge, milk and banana.</p>
+  <p><b>Lunch:</b> Injera, shiro and gomen.</p>
+  <p><b>Snack:</b> Seasonal fruit or roasted chickpeas.</p>
+  <p><b>Dinner:</b> Injera, misir and vegetables.</p>
+  <p class="note">Meal portions should be adjusted to age, activity, appetite and health needs.</p>
+ </div>
+</section>
+
+<section id="fitness">
+ <h2>Daily Fitness and Exercise</h2>
+ <p>Regular physical activity supports heart health, stronger muscles, better mobility and general wellbeing.</p>
+
+ <div class="grid">
+  <div class="card">
+   <h3>Walking</h3>
+   <p>Try brisk walking for 30 minutes on most days.</p>
+  </div>
+  <div class="card">
+   <h3>Strength Exercise</h3>
+   <p>Try chair squats, wall push-ups and safe lifting exercises.</p>
+  </div>
+  <div class="card">
+   <h3>Stretching</h3>
+   <p>Gentle stretching can help maintain flexibility.</p>
+  </div>
+  <div class="card">
+   <h3>Active Lifestyle</h3>
+   <p>Dancing, cycling, farming and household activities also count.</p>
+  </div>
+ </div>
+
+ <h3>Example Weekly Fitness Plan</h3>
+ <table>
+  <tr><th>Day</th><th>Activity</th></tr>
+  <tr><td>Monday</td><td>30-minute walk</td></tr>
+  <tr><td>Tuesday</td><td>Walking and strength exercise</td></tr>
+  <tr><td>Wednesday</td><td>Walking or dancing</td></tr>
+  <tr><td>Thursday</td><td>Strength and stretching</td></tr>
+  <tr><td>Friday</td><td>30-minute walk</td></tr>
+  <tr><td>Saturday</td><td>Sports or outdoor activity</td></tr>
+  <tr><td>Sunday</td><td>Gentle walking or rest</td></tr>
+ </table>
+ <p class="note">WHO recommends adults accumulate 150–300 minutes of moderate aerobic activity weekly and strengthen muscles at least twice weekly.</p>
+</section>
+
+<section id="bmi">
+ <h2>Body Mass Index (BMI) Calculator</h2>
+ <p>Calculate your adult BMI using your weight and height.</p>
+
+ <div class="calculator">
+  <label for="weight">Weight (kilograms)</label>
+  <input id="weight" type="number" min="1" max="500" step="0.1" placeholder="Example: 65">
+
+  <label for="height">Height (centimetres)</label>
+  <input id="height" type="number" min="50" max="250" step="0.1" placeholder="Example: 170">
+
+  <button class="btn" onclick="calculateBMI()">Calculate BMI</button>
+  <button class="btn" onclick="resetBMI()" style="background:#ddd;margin-left:5px">Reset</button>
+
+  <div id="result" class="result" aria-live="polite"></div>
+ </div>
+
+ <h3>Adult BMI Classification</h3>
+ <table>
+  <tr><th>BMI</th><th>Category</th></tr>
+  <tr><td>Below 18.5</td><td>Underweight</td></tr>
+  <tr><td>18.5–24.9</td><td>Healthy-weight range</td></tr>
+  <tr><td>25–29.9</td><td>Overweight</td></tr>
+  <tr><td>30–34.9</td><td>Obesity class I</td></tr>
+  <tr><td>35–39.9</td><td>Obesity class II</td></tr>
+  <tr><td>40 or above</td><td>Obesity class III</td></tr>
+ </table>
+ <p class="note">These categories are for adults aged 20 and older. BMI is a screening tool, not a diagnosis. Children and teenagers require age- and sex-specific assessment.</p>
+</section>
+
+<section id="water">
+ <h2>Water and Healthy Habits</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>Drink Water</h3>
+   <p>Drink clean water regularly. Needs vary with heat, activity and health conditions.</p>
+  </div>
+  <div class="card">
+   <h3>Sleep Well</h3>
+   <p>Most adults benefit from 7–9 hours of sleep each night.</p>
+  </div>
+  <div class="card">
+   <h3>Healthy Choices</h3>
+   <p>Limit excess salt, added sugar and sugary drinks.</p>
+  </div>
+  <div class="card">
+   <h3>Regular Checkups</h3>
+   <p>Consult health professionals for preventive care and health concerns.</p>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <h2>About Health is Wealth</h2>
+ <p>Health is Wealth is a community health education website dedicated to promoting better nutrition, traditional Ethiopian foods, physical fitness and healthy living.</p>
+ <p>Our goal is to make useful health information easier to understand and apply in everyday life.</p>
+</section>
+
+<footer>
+ <h2 style="color:#f1b83b">HEALTH IS WEALTH</h2>
+ <p>Healthy Nutrition • Daily Fitness • Better Living</p>
+ <p>Promoting a healthier Ethiopia through knowledge and education.</p>
+ <p class="note" style="color:white">Educational information only. This website does not replace professional medical advice.</p>
+ <p>© 2027 Health is Wealth. All rights reserved.</p>
+</footer>
+
+<script>
+function calculateBMI(){
+ const weight=parseFloat(document.getElementById('weight').value);
+ const height=parseFloat(document.getElementById('height').value);
+ const result=document.getElementById('result');
+
+ if(!weight || !height || weight<=0 || height<50 || height>250 || weight>500){
+  result.style.display='block';
+  result.innerHTML='Please enter a valid weight and height.';
+  return;
+ }
+
+ const metres=height/100;
+ const bmi=weight/(metres*metres);
+ let category='';
+
+ if(bmi<18.5) category='Underweight';
+ else if(bmi<25) category='Healthy-weight range';
+ else if(bmi<30) category='Overweight';
+ else if(bmi<35) category='Obesity class I';
+ else if(bmi<40) category='Obesity class II';
+ else category='Obesity class III';
+
+ result.style.display='block';
+ result.innerHTML=
+ '<h3>Your BMI Result</h3>'+
+ '<h2>'+bmi.toFixed(1)+'</h2>'+
+ '<p><b>Category:</b> '+category+'</p>'+
+ '<p>This is a screening result, not a medical diagnosis.</p>';
+}
+
+function resetBMI(){
+ document.getElementById('weight').value='';
+ document.getElementById('height').value='';
+ document.getElementById('result').style.display='none';
+}
+
+function changeLanguage(){
+ const lang=document.getElementById('language').value;
+ document.documentElement.lang=lang;
+
+ document.querySelectorAll('[data-en]').forEach(element=>{
+  element.textContent=element.getAttribute('data-'+lang);
+ });
+}
+</script>
+
+</body>
+</html>
+
